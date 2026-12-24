@@ -38,7 +38,11 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
+gem "ruby-vips", "~> 2.3", require: false
+
+# Ruby 4.0.10 bundles a psych (YAML parser) version with known vulnerabilities
+gem "psych", ">= 5.5.4"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
