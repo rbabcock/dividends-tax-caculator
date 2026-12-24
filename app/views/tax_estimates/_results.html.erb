@@ -1,0 +1,43 @@
+<section id="results" class="results">
+  <h2>Estimated tax on your dividends</h2>
+  <p class="total"><%= number_to_currency estimate.total_tax %></p>
+  <p>
+    That is <%= number_to_percentage estimate.effective_rate, precision: 1 %> of your
+    <%= number_to_currency estimate.total_dividends %> in dividends. You keep
+    <%= number_to_currency estimate.after_tax_dividends %>.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Stock</th><th>Type</th><th class="money">Dividends</th><th class="money">Estimated tax</th></tr>
+    </thead>
+    <tbody>
+      <% estimate.tax_by_holding.each do |holding, tax| %>
+        <tr>
+          <td><%= holding.ticker %></td>
+          <td><%= holding.kind.capitalize %></td>
+          <td class="money"><%= number_to_currency holding.amount %></td>
+          <td class="money"><%= number_to_currency tax %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h3>How it adds up</h3>
+  <table>
+    <tbody>
+      <tr><td>Tax on qualified dividends</td><td class="money"><%= number_to_currency estimate.qualified_dividend_tax %></td></tr>
+      <tr><td>Tax on ordinary dividends</td><td class="money"><%= number_to_currency estimate.ordinary_dividend_tax %></td></tr>
+      <tr><td>Net investment income tax (3.8%)</td><td class="money"><%= number_to_currency estimate.net_investment_income_tax %></td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th>Total</th><td class="money"><%= number_to_currency estimate.total_tax %></td></tr>
+    </tfoot>
+  </table>
+
+  <p class="hint">
+    This is an estimate, not tax advice. It covers federal tax only and assumes the standard deduction, treating all
+    other income as ordinary income. It leaves out state tax, credits, capital gains, the REIT dividend deduction,
+    foreign tax and the alternative minimum tax.
+  </p>
+</section>

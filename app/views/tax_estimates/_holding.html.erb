@@ -1,0 +1,18 @@
+<div class="holding" data-holdings-target="row">
+  <label>
+    Stock
+    <%= text_field_tag "tax_estimate[holdings][][ticker]", holding.ticker,
+          id: nil, placeholder: "AAPL", maxlength: 10, autocomplete: "off" %>
+  </label>
+  <label>
+    Yearly dividends ($)
+    <%= text_field_tag "tax_estimate[holdings][][amount]", holding.amount_input,
+          id: nil, inputmode: "decimal", placeholder: "1,250.00", autocomplete: "off" %>
+  </label>
+  <label>
+    Type
+    <%= select_tag "tax_estimate[holdings][][kind]",
+          options_for_select(DividendHolding::KINDS.invert, holding.kind), id: nil %>
+  </label>
+  <button type="button" class="secondary" data-action="holdings#remove" aria-label="Remove this stock">Remove</button>
+</div>

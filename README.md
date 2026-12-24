@@ -1,24 +1,25 @@
-# README
+# Dividend Tax Calculator
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Rails app that estimates the US federal tax on a year of stock dividends. Enter your filing status, your other
+income, and each stock with the dividends it paid. Nothing you enter is saved.
 
-Things you may want to cover:
+## Running it
 
-* Ruby version
+Needs the Ruby version in `.ruby-version`.
 
-* System dependencies
+    bin/setup
 
-* Configuration
+Then open http://localhost:3000.
 
-* Database creation
+## Tests
 
-* Database initialization
+    bin/rails test
+    bin/rails test:system   # needs Chrome
 
-* How to run the test suite
+## Tax figures
 
-* Services (job queues, cache servers, search engines, etc.)
+The rates are for tax year 2026 and live in `app/models/tax_year.rb`, with links to the IRS sources. They change
+every year, so update that file for a new tax year. The calculation itself is in `app/models/tax_estimate.rb`.
 
-* Deployment instructions
-
-* ...
+The estimate assumes the standard deduction and treats other income as ordinary income. It leaves out state tax,
+credits, capital gains, the REIT dividend deduction, foreign tax and the alternative minimum tax.
