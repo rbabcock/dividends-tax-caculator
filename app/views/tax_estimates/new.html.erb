@@ -1,0 +1,53 @@
+<% content_for :title, "Dividend Tax Calculator" %>
+
+<header>
+  <h1>Dividend Tax Calculator</h1>
+  <p>Estimate the US federal tax on your <%= TaxYear::YEAR %> stock dividends.</p>
+</header>
+
+<%# Turbo is off because it expects form posts to redirect, and nothing is saved to redirect to. %>
+<%= form_with url: tax_estimate_path(anchor: "results"), data: { turbo: false, controller: "holdings" } do %>
+  <% if @estimate.errors.any? %>
+    <div class="errors" id="results" role="alert">
+      <strong>Please fix the following:</strong>
+      <ul>
+        <% @estimate.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <section>
+    <h2>Your income</h2>
+    <div class="income">
+      <label>
+        Filing status
+        <%= select_tag "tax_estimate[filing_status]",
+              options_for_select(TaxYear::FILING_STATUSES.invert, @estimate.filing_status), id: nil %>
+      </label>
+      <label>
+        Other income for the year ($)
+        <%= text_field_tag "tax_estimate[other_income]", @estimate.other_income_input,
+              id: nil, inputmode: "decimal", placeholder: "75,000", autocomplete: "off", required: true %>
+      </label>
+    </div>
+    <p class="hint">Enter wages and other income before deductions, without these dividends. The standard deduction is applied for you.</p>
+  </section>
+
+  <section>
+    <h2>Your dividends</h2>
+    <div data-holdings-target="list">
+      <%= render partial: "holding", collection: @estimate.holdings.presence || [ DividendHolding.new ] %>
+    </div>
+    <template data-holdings-target="template">
+      <%= render "holding", holding: DividendHolding.new %>
+    </template>
+    <button type="button" class="secondary" data-action="holdings#add">+ Add another stock</button>
+    <p class="hint">Your 1099-DIV shows which dividends are qualified. Most from US companies are, if you held the shares long enough. Most REIT dividends are not.</p>
+  </section>
+
+  <button type="submit">Calculate tax</button>
+<% end %>
+
+<%= render "results", estimate: @estimate if @calculated %>
